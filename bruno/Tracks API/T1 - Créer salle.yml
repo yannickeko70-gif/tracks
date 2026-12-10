@@ -1,0 +1,27 @@
+info:
+  name: T1 - Créer salle
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{base_url}}/salles"
+  headers:
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "libelle_salle": "Amphi 300",
+        "nbre_place": 300,
+        "batiment_salle": "Bâtiment A"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

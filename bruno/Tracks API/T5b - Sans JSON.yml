@@ -1,0 +1,22 @@
+info:
+  name: T5b - Sans JSON
+  type: http
+  seq: 16
+
+http:
+  method: POST
+  url: "{{base_url}}/salles"
+  headers:
+    - name: Accept
+      value: text/html
+  body:
+    type: json
+    data: '{ "nbre_place": -4 }'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: false
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

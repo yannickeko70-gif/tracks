@@ -1,0 +1,22 @@
+info:
+  name: D3
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{base_url}}/departements"
+  headers:
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: '{"nom_departement":"Génie Civil","sigle_departement":"GC"}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

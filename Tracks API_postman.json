@@ -1,0 +1,1041 @@
+{
+  "version": "1",
+  "name": "Tracks API",
+  "items": [
+    {
+      "name": "D1",
+      "type": "http",
+      "seq": 1,
+      "tags": [],
+      "request": {
+        "method": "get",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "D1.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/D1.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.0002765655517578125,
+      "depth": 1
+    },
+    {
+      "name": "D2",
+      "type": "http",
+      "seq": 2,
+      "tags": [],
+      "request": {
+        "method": "post",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "D2.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/D2.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.000370025634765625,
+      "depth": 1
+    },
+    {
+      "name": "D3",
+      "type": "http",
+      "seq": 3,
+      "tags": [],
+      "request": {
+        "method": "post",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "D3.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/D3.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.0003681182861328125,
+      "depth": 1
+    },
+    {
+      "name": "D4",
+      "type": "http",
+      "seq": 4,
+      "tags": [],
+      "request": {
+        "method": "patch",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "D4.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/D4.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00036716461181640625,
+      "depth": 1
+    },
+    {
+      "name": "D5",
+      "type": "http",
+      "seq": 5,
+      "tags": [],
+      "request": {
+        "method": "delete",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "D5.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/D5.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00028133392333984375,
+      "depth": 1
+    },
+    {
+      "name": "D6",
+      "type": "http",
+      "seq": 6,
+      "tags": [],
+      "request": {
+        "method": "get",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "D6.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/D6.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00028133392333984375,
+      "depth": 1
+    },
+    {
+      "name": "D7",
+      "type": "http",
+      "seq": 1,
+      "tags": [],
+      "request": {
+        "method": "delete",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "D7.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/D7.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00028133392333984375,
+      "depth": 1
+    },
+    {
+      "name": "F1",
+      "type": "http",
+      "seq": 1,
+      "tags": [],
+      "request": {
+        "method": "get",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "F1.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/F1.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00035190582275390625,
+      "depth": 1
+    },
+    {
+      "name": "F2",
+      "type": "http",
+      "seq": 1,
+      "tags": [],
+      "request": {
+        "method": "post",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "F2.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/F2.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00039958953857421875,
+      "depth": 1
+    },
+    {
+      "name": "F3",
+      "type": "http",
+      "seq": 1,
+      "tags": [],
+      "request": {
+        "method": "get",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "F3.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/F3.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00027751922607421875,
+      "depth": 1
+    },
+    {
+      "name": "F4",
+      "type": "http",
+      "seq": 1,
+      "tags": [],
+      "request": {
+        "method": "patch",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "F4.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/F4.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00034809112548828125,
+      "depth": 1
+    },
+    {
+      "name": "F5",
+      "type": "http",
+      "seq": 1,
+      "tags": [],
+      "request": {
+        "method": "patch",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "F5.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/F5.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00033664703369140625,
+      "depth": 1
+    },
+    {
+      "name": "F6",
+      "type": "http",
+      "seq": 1,
+      "tags": [],
+      "request": {
+        "method": "delete",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "F6.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/F6.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.0002803802490234375,
+      "depth": 1
+    },
+    {
+      "name": "N1",
+      "type": "http",
+      "seq": 1,
+      "tags": [],
+      "request": {
+        "method": "get",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "N1.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/N1.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00021457672119140625,
+      "depth": 1
+    },
+    {
+      "name": "N2",
+      "type": "http",
+      "seq": 1,
+      "tags": [],
+      "request": {
+        "method": "post",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "N2.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/N2.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00030040740966796875,
+      "depth": 1
+    },
+    {
+      "name": "N3",
+      "type": "http",
+      "seq": 1,
+      "tags": [],
+      "request": {
+        "method": "get",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "N3.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/N3.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00021648406982421875,
+      "depth": 1
+    },
+    {
+      "name": "N4",
+      "type": "http",
+      "seq": 1,
+      "tags": [],
+      "request": {
+        "method": "put",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "N4.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/N4.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00030517578125,
+      "depth": 1
+    },
+    {
+      "name": "N5",
+      "type": "http",
+      "seq": 1,
+      "tags": [],
+      "request": {
+        "method": "post",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "N5.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/N5.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.0002918243408203125,
+      "depth": 1
+    },
+    {
+      "name": "N6",
+      "type": "http",
+      "seq": 1,
+      "tags": [],
+      "request": {
+        "method": "delete",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "N6.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/N6.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.0002193450927734375,
+      "depth": 1
+    },
+    {
+      "name": "Ping",
+      "type": "http",
+      "seq": 7,
+      "tags": [],
+      "request": {
+        "method": "get",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "Ping.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/Ping.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.000213623046875,
+      "depth": 1
+    },
+    {
+      "name": "T1 - Créer salle",
+      "type": "http",
+      "seq": 8,
+      "tags": [],
+      "request": {
+        "method": "post",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "T1 - Créer salle.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/T1 - Créer salle.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00043582916259765625,
+      "depth": 1
+    },
+    {
+      "name": "T2a - Ajouter salles",
+      "type": "http",
+      "seq": 9,
+      "tags": [],
+      "request": {
+        "method": "post",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "T2a - Ajouter salles.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/T2a - Ajouter salles.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.0004024505615234375,
+      "depth": 1
+    },
+    {
+      "name": "T2b - Filtrer par bâtiment",
+      "type": "http",
+      "seq": 10,
+      "tags": [],
+      "request": {
+        "method": "get",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "T2b - Filtrer par bâtiment.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/T2b - Filtrer par bâtiment.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00038623809814453125,
+      "depth": 1
+    },
+    {
+      "name": "T3 - Voir salle 1",
+      "type": "http",
+      "seq": 11,
+      "tags": [],
+      "request": {
+        "method": "get",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "T3 - Voir salle 1.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/T3 - Voir salle 1.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.0002880096435546875,
+      "depth": 1
+    },
+    {
+      "name": "T4 - Salle inexistante refais",
+      "type": "http",
+      "seq": 17,
+      "tags": [],
+      "request": {
+        "method": "get",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "T4 - Salle inexistante refais.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/T4 - Salle inexistante refais.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.0002956390380859375,
+      "depth": 1
+    },
+    {
+      "name": "T4 - Salle inexistante",
+      "type": "http",
+      "seq": 12,
+      "tags": [],
+      "request": {
+        "method": "get",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "T4 - Salle inexistante.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/T4 - Salle inexistante.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.0002956390380859375,
+      "depth": 1
+    },
+    {
+      "name": "T5 - Données invalides",
+      "type": "http",
+      "seq": 13,
+      "tags": [],
+      "request": {
+        "method": "post",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "T5 - Données invalides.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/T5 - Données invalides.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00034618377685546875,
+      "depth": 1
+    },
+    {
+      "name": "T5b - Sans JSON",
+      "type": "http",
+      "seq": 16,
+      "tags": [],
+      "request": {
+        "method": "post",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "T5b - Sans JSON.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/T5b - Sans JSON.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00033283233642578125,
+      "depth": 1
+    },
+    {
+      "name": "T6 - PATCH salle 1",
+      "type": "http",
+      "seq": 14,
+      "tags": [],
+      "request": {
+        "method": "patch",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "T6 - PATCH salle 1.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/T6 - PATCH salle 1.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.0003452301025390625,
+      "depth": 1
+    },
+    {
+      "name": "T7 - PUT salle 1",
+      "type": "http",
+      "seq": 18,
+      "tags": [],
+      "request": {
+        "method": "put",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "T7 - PUT salle 1.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/T7 - PUT salle 1.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.0003414154052734375,
+      "depth": 1
+    },
+    {
+      "name": "T8a - Suppresion 1",
+      "type": "http",
+      "seq": 15,
+      "tags": [],
+      "request": {
+        "method": "delete",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "T8a - Suppresion 1.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/T8a - Suppresion 1.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.0002918243408203125,
+      "depth": 1
+    },
+    {
+      "name": "T8b - Suppresion 2",
+      "type": "http",
+      "seq": 19,
+      "tags": [],
+      "request": {
+        "method": "get",
+        "url": "",
+        "params": [],
+        "headers": [],
+        "auth": {
+          "mode": "none"
+        },
+        "body": {
+          "mode": "none"
+        },
+        "script": {},
+        "vars": {},
+        "assertions": [],
+        "tests": "",
+        "docs": ""
+      },
+      "settings": {},
+      "filename": "T8b - Suppresion 2.yml",
+      "pathname": "c:/Users/user/Documents/COURS/CDWFS/CONCEPTION ET DEVELOPPEMENT D'API REST/TP/tracks/bruno/Tracks API/T8b - Suppresion 2.yml",
+      "draft": null,
+      "partial": true,
+      "loading": false,
+      "size": 0.00028896331787109375,
+      "depth": 1
+    }
+  ],
+  "environments": [],
+  "runtimeVariables": {},
+  "brunoConfig": {
+    "opencollection": "1.0.0",
+    "name": "Tracks API",
+    "type": "collection",
+    "ignore": [
+      "node_modules",
+      ".git"
+    ],
+    "proxy": {
+      "inherit": true,
+      "config": {
+        "protocol": "http",
+        "hostname": "",
+        "port": "",
+        "auth": {
+          "username": "",
+          "password": ""
+        },
+        "bypassProxy": ""
+      }
+    }
+  },
+  "securityConfig": {
+    "jsSandboxMode": "safe"
+  },
+  "settingsSelectedTab": "overview",
+  "folderLevelSettingsSelectedTab": {},
+  "allTags": [],
+  "format": "yml",
+  "importedAt": 1796862270614,
+  "lastAction": null,
+  "root": {
+    "meta": null,
+    "request": null,
+    "docs": null
+  },
+  "isLoading": false,
+  "globalEnvironmentVariables": {},
+  "globalEnvSecrets": [],
+  "exportedAt": "2026-12-10T00:25:03.158Z",
+  "exportedUsing": "Bruno VS Code Extension"
+}

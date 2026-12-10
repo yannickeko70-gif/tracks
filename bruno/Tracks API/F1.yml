@@ -1,0 +1,23 @@
+info:
+  name: F1
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{base_url}}/filieres?departement=1"
+  headers:
+    - name: Accept
+      value: application/json
+  params:
+    - name: departement
+      value: "1"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

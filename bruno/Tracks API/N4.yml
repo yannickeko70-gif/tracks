@@ -1,0 +1,19 @@
+info:
+  name: N4
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: "{{base_url}}/niveaux/5"
+  body:
+    type: json
+    data: '{"libelle_niveau":"Niveau modifié","filieres":["CDWFS"]}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

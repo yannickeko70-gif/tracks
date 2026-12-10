@@ -1,0 +1,22 @@
+info:
+  name: D4
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{base_url}}/departements/6"
+  headers:
+    - name: Accept
+      value: application/json
+  body:
+    type: json
+    data: '{"description_departement":"Conception des bâtiments"}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
