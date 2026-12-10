@@ -2,17 +2,6 @@
 
 ## Résultats des tests
 
-| Test | Requête | Code | Corps obtenu |
-|---|---|---|---|
-| T1 | POST /salles | 201 | Message « Salle créée avec succès. » et la salle (id 1) |
-| T2 | GET /salles?batiment=Bâtiment A | 200 | total : 2 (Amphi 300, Salle 101) |
-| T3 | GET /salles/1 | 200 | Amphi 300, 300 places, Bâtiment A |
-| T4 | GET /salles/9999 | 404 | "No query results for model [App\Models\Salle] 9999" |
-| T5 | POST /salles {"nbre_place": -4} | 422 | Erreurs sur libelle_salle, nbre_place, batiment_salle |
-| T6 | PATCH /salles/1 {"nbre_place": 280} | 200 | Salle modifiée, nbre_place : 280 |
-| T7 | PUT /salles/1 {"nbre_place": 280} | 422 | libelle_salle et batiment_salle obligatoires |
-| T8 | DELETE /salles/2 puis GET /salles/2 | 204 puis 404 | Corps vide, puis salle introuvable |
-
 **En-tête Accept (1.3)** : avec `Accept: text/html`, T5 renvoyait une redirection 302 vers la page d'accueil. Après `shouldRenderJsonWhen`, il renvoie 422 en JSON, et T4 renvoie 404 en JSON.
 
 ## Réflexion 1
@@ -47,12 +36,6 @@ if ($request->isMethod('patch')) {
 }
 ```
 ## Tests de la Partie 2
-
-| Ressource | Résultats |
-|---|---|
-| Départements | liste 200, création 201, sigle déjà pris 422, PATCH 200, suppression 204, introuvable 404, utilisateurs rattachés 409, filières rattachées 409 |
-| Filières | filtre 200, création 201, détail 200, PATCH 200, code modifié 422, UE rattachée 409, suppression 204, introuvable 404 |
-| Niveaux | liste 200, création 201, détail 200, PUT 200, filière inexistante 422, classe rattachée 409, suppression 204 |
 
 ## Réflexion 6
 Le paramètre déduit est `{niveau}`. `apiResource` met le nom de la ressource au singulier avec `Str::singular()`, qui applique les règles de l'anglais. `->parameters(['niveaux' => 'niveau'])` impose le nom du paramètre.
