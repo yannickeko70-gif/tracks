@@ -42,7 +42,14 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        // ← ajouté : utilisateurs reconnus grâce à un JWT
+        'api' => [
+            'driver' => 'jwt',
+            'provider' => 'users',
+        ],
     ],
+
 
     /*
     |--------------------------------------------------------------------------

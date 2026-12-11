@@ -3,11 +3,12 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;   // ← ajouté
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
-        api: __DIR__.'/../routes/api.php',      // <-- ajout
+        api: __DIR__.'/../routes/api.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
@@ -15,8 +16,6 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        // Toute erreur survenant sur /api/* est rendue en JSON (404, 422, 500...)
-        $exceptions->shouldRenderJsonWhen(
-            fn ($request, Throwable $e) => $request->is('api/*') || $request->expectsJson()
-        );
+        // Sur /api/*, toujours répondre en JSON (401, 422, 404…) au lieu de rediriger vers une page "login"
+        $exceptions->shouldRenderJsonWhen(fn (Request $request) => $request->is('api/*'));
     })->create();

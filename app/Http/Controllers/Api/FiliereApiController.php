@@ -3,80 +3,82 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\FiliereResource;
 use App\Models\Filiere;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 
 class FiliereApiController extends Controller
 {
-    public function index(Request $request): JsonResponse
-    {
-        $filieres = Filiere::with('departement')
-            ->when($request->filled('departement'),
-                fn ($q) => $q->where('id_departement', $request->query('departement')))
-            ->orderBy('nom_filiere')
-            ->get();
+    use MessagesValidation;
 
-        return response()->json(['data' => $filieres]);
+    public function index()
+    {
+        return FiliereResource::collection(
+            Filiere::with('departement')->orderBy('nom_filiere')->get()
+        );
     }
 
-    public function store(Request $request): JsonResponse
+    public function show(Filiere $filiere)
     {
-        $data = $request->validate(array_merge($this->regles(), [
+        return new FiliereResource($filiere->load('departement'));
+    }
+
+    public function store(Request $request)
+    {
+        // Le code (clé primaire) n'est saisi qu'à la création
+        $data = $request->validate(array_merge([
             'code_filiere' => ['required', 'string', 'max:10', 'unique:filiere,code_filiere'],
-        ]));
+        ], $this->regles()), $this->messages(), $this->attributs());
 
         $filiere = Filiere::create($data);
 
-        return response()->json([
-            'message' => 'Filière créée avec succès.',
-            'data'    => $filiere,
-        ], Response::HTTP_CREATED);
+        return (new FiliereResource($filiere->load('departement')))
+            ->response()
+            ->setStatusCode(201);
     }
 
-    public function show(Filiere $filiere): JsonResponse
+    public function update(Request $request, Filiere $filiere)
     {
-        return response()->json(['data' => $filiere->load(['departement', 'niveaux'])]);
-    }
-
-    public function update(Request $request, Filiere $filiere): JsonResponse
-    {
-        // "missing" : envoyer code_filiere provoque une erreur 422
-        $data = $request->validate(array_merge($this->regles($request->isMethod('patch')), [
-            'code_filiere' => ['missing'],
-        ]));
+        // code_filiere absent des règles : il est ignoré même s'il est envoyé
+        $data = $request->validate($this->regles(), $this->messages(), $this->attributs());
 
         $filiere->update($data);
 
-        return response()->json([
-            'message' => 'Filière modifiée avec succès.',
-            'data'    => $filiere->fresh(),
-        ]);
+        return new FiliereResource($filiere->load('departement'));
     }
 
-    public function destroy(Filiere $filiere): JsonResponse|Response
+    public function destroy(Filiere $filiere)
     {
+        // Les tables ue et evenement sont en cascade : on refuse pour ne rien effacer par accident
         if ($filiere->ues()->exists() || $filiere->evenements()->exists()) {
             return response()->json([
                 'message' => 'Impossible de supprimer cette filière : des UE ou des événements y sont rattachés.',
-            ], Response::HTTP_CONFLICT);
+            ], 409);
         }
 
-        $filiere->delete();
+        $filiere->delete(); // les liens filiere_niveau partent en cascade
 
         return response()->noContent();
     }
 
-    private function regles(bool $partiel = false): array
+    private function regles(): array
     {
-        $requis = $partiel ? 'sometimes' : 'required';
-
         return [
-            'nom_filiere'         => [$requis, 'string', 'max:120'],
+            'id_departement'      => ['required', 'integer', 'exists:departement,id_departement'],
+            'nom_filiere'         => ['required', 'string', 'max:120'],
             'description_filiere' => ['nullable', 'string', 'max:255'],
-            'duree_filiere'       => [$requis, 'string', 'max:120'],
-            'id_departement'      => [$requis, 'integer', 'exists:departement,id_departement'],
+            'duree_filiere'       => ['nullable', 'integer', 'min:1', 'max:10'],
+        ];
+    }
+
+    private function attributs(): array
+    {
+        return [
+            'code_filiere'        => 'code',
+            'id_departement'      => 'département',
+            'nom_filiere'         => 'nom',
+            'description_filiere' => 'description',
+            'duree_filiere'       => 'durée',
         ];
     }
 }

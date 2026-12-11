@@ -30,6 +30,7 @@ class Classe extends Model
 	protected $table = 'classe';
 	protected $primaryKey = 'code_classe';
 	public $incrementing = false;
+    protected $keyType = 'string';
 
 	protected $casts = [
 		'nb_etudiant' => 'int',

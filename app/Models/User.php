@@ -9,10 +9,14 @@ namespace App\Models;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Sanctum\HasApiTokens;
+use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
+
 
 /**
  * Class User
- * 
+ *
  * @property int $id_user
  * @property string $name_user
  * @property string|null $last_name_user
@@ -27,7 +31,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $id_departement
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
- * 
+ *
  * @property Departement $departement
  * @property Collection|Enseigner[] $enseigners
  * @property Collection|Inscription[] $inscriptions
@@ -37,15 +41,18 @@ use Illuminate\Database\Eloquent\Model;
  *
  * @package App\Models
  */
-class User extends Model
+class User extends Authenticatable implements JWTSubject
 {
+	use HasApiTokens; // Sanctum : createToken(), tokens(), currentAccessToken()
+
 	protected $table = 'users';
 	protected $primaryKey = 'id_user';
 
 	protected $casts = [
 		'date_of_birth' => 'datetime',
 		'email_verified_at' => 'datetime',
-		'id_departement' => 'int'
+		'id_departement' => 'int',
+		'password' => 'hashed', // le mot de passe est haché automatiquement à l'enregistrement
 	];
 
 	protected $hidden = [
@@ -67,14 +74,30 @@ class User extends Model
 		'id_departement'
 	];
 
+	// ----- JWT : méthodes imposées par l'interface JWTSubject -----
+
+	// Valeur placée dans le champ "sub" (sujet) du jeton : l'identifiant de l'utilisateur
+	public function getJWTIdentifier()
+	{
+		return $this->getKey();
+	}
+
+	// Informations supplémentaires ajoutées au jeton (lisibles par tous : rien de secret !)
+	public function getJWTCustomClaims(): array
+	{
+		return ['email' => $this->email];
+	}
+
+	// ----- Relations (inchangées) -----
+
 	public function departement()
 	{
 		return $this->belongsTo(Departement::class, 'id_departement');
 	}
 
-	public function enseigners()
+	public function enseigner()
 	{
-		return $this->hasMany(Enseigner::class, 'id_user');
+		return $this->hasOne(Enseigner::class, 'id_user');
 	}
 
 	public function inscriptions()
@@ -82,20 +105,20 @@ class User extends Model
 		return $this->hasMany(Inscription::class, 'id_user');
 	}
 
-	public function notifications()
-	{
-		return $this->belongsToMany(Notification::class, 'notification_user', 'id_user', 'id_notif')
-					->withTimestamps();
-	}
-
 	public function seances()
 	{
 		return $this->hasMany(Seance::class, 'id_user');
 	}
 
+	public function notifications()
+	{
+		return $this->belongsToMany(Notification::class, 'user_notification', 'id_user', 'id_notification')
+					->withTimestamps();
+	}
+
 	public function roles()
 	{
-		return $this->belongsToMany(Role::class, 'users_role', 'id_user', 'id_role')
+		return $this->belongsToMany(Role::class, 'user_role', 'id_user', 'id_role')
 					->withTimestamps();
 	}
 }

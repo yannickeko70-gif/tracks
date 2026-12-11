@@ -3,77 +3,81 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\NiveauResource;
 use App\Models\Niveau;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
+use Illuminate\Validation\Rule;
 
 class NiveauApiController extends Controller
 {
-    public function index(): JsonResponse
-    {
-        $niveaux = Niveau::with('filieres')->orderBy('libelle_niveau')->get();
+    use MessagesValidation;
 
-        return response()->json(['data' => $niveaux]);
+    public function index()
+    {
+        return NiveauResource::collection(
+            Niveau::with('filieres')->withCount('classes')->orderBy('libelle_niveau')->get()
+        );
     }
 
-    public function store(Request $request): JsonResponse
+    public function show(Niveau $niveau)
     {
-        $data = $request->validate($this->regles());
+        return new NiveauResource($niveau->load('filieres')->loadCount('classes'));
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate($this->regles(), $this->messages(), $this->attributs());
 
         $niveau = Niveau::create($data);
-        $niveau->filieres()->sync($data['filieres']);
+        // Filières dans lesquelles ce niveau existe (table pivot filiere_niveau)
+        $niveau->filieres()->sync($data['filieres'] ?? []);
 
-        return response()->json([
-            'message' => 'Niveau créé avec succès.',
-            'data'    => $niveau->load('filieres'),
-        ], Response::HTTP_CREATED);
+        return (new NiveauResource($niveau->load('filieres')->loadCount('classes')))
+            ->response()
+            ->setStatusCode(201);
     }
 
-    public function show(Niveau $niveau): JsonResponse
+    public function update(Request $request, Niveau $niveau)
     {
-        return response()->json([
-            'data' => $niveau->load('filieres')->loadCount('classes'),
-        ]);
-    }
-
-    public function update(Request $request, Niveau $niveau): JsonResponse
-    {
-        $data = $request->validate($this->regles($request->isMethod('patch')));
+        $data = $request->validate($this->regles($niveau), $this->messages(), $this->attributs());
 
         $niveau->update($data);
+        $niveau->filieres()->sync($data['filieres'] ?? []); // ajoute / retire les liens
 
-        if (isset($data['filieres'])) {
-            $niveau->filieres()->sync($data['filieres']);
-        }
-
-        return response()->json([
-            'message' => 'Niveau modifié avec succès.',
-            'data'    => $niveau->load('filieres'),
-        ]);
+        return new NiveauResource($niveau->load('filieres')->loadCount('classes'));
     }
 
-    public function destroy(Niveau $niveau): JsonResponse|Response
+    public function destroy(Niveau $niveau)
     {
         if ($niveau->classes()->exists() || $niveau->evenements()->exists()) {
             return response()->json([
                 'message' => 'Impossible de supprimer ce niveau : des classes ou des événements y sont rattachés.',
-            ], Response::HTTP_CONFLICT);
+            ], 409);
         }
 
-        $niveau->delete();
+        $niveau->delete(); // les liens filiere_niveau partent en cascade
 
         return response()->noContent();
     }
 
-    private function regles(bool $partiel = false): array
+    private function regles(?Niveau $niveau = null): array
     {
-        $requis = $partiel ? 'sometimes' : 'required';
-
         return [
-            'libelle_niveau' => [$requis, 'string', 'max:120'],
-            'filieres'       => [$requis, 'array', 'min:1'],
-            'filieres.*'     => ['string', 'distinct', 'exists:filiere,code_filiere'],
+            'libelle_niveau' => [
+                'required', 'string', 'max:120',
+                Rule::unique('niveau', 'libelle_niveau')->ignore($niveau?->id_niveau, 'id_niveau'),
+            ],
+            'filieres'   => ['nullable', 'array'],
+            'filieres.*' => ['string', 'exists:filiere,code_filiere'],
+        ];
+    }
+
+    private function attributs(): array
+    {
+        return [
+            'libelle_niveau' => 'libellé',
+            'filieres'       => 'filières',
+            'filieres.*'     => 'filière',
         ];
     }
 }
