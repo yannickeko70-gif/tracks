@@ -2,44 +2,46 @@
 
 namespace Database\Factories;
 
+use App\Models\Departement;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 /**
+ * Adaptée à la table users du projet (name_user, matricule, id_departement…).
+ *
  * @extends Factory<User>
  */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
+    // Mot de passe haché une seule fois pour tous les utilisateurs créés (plus rapide)
     protected static ?string $password;
 
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
+            'name_user'      => fake()->firstName(),
+            'last_name_user' => fake()->lastName(),
+            'email'          => fake()->unique()->safeEmail(),
+            'matricule'      => strtoupper(fake()->unique()->bothify('MAT#####')),
+            'phone_number'   => '+2376' . fake()->numerify('########'),
+            'date_of_birth'  => fake()->dateTimeBetween('-40 years', '-18 years')->format('Y-m-d'),
+            'sexe'           => fake()->randomElement(['M', 'F']),
+            'password'       => static::$password ??= Hash::make('password'),
+            'id_departement' => Departement::factory(),
         ];
     }
 
     /**
-     * Indicate that the model's email address should be unverified.
+     * État : donne un rôle à l'utilisateur après sa création.
+     * Exemple : User::factory()->avecRole('admin')->create();
      */
-    public function unverified(): static
+    public function avecRole(string $libelle): static
     {
-        return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
-        ]);
+        return $this->afterCreating(function (User $user) use ($libelle) {
+            $role = Role::firstOrCreate(['libelle_role' => $libelle]);
+            $user->roles()->attach($role->id_role);
+        });
     }
 }

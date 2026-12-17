@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Sanctum\HasApiTokens;
 use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 
 /**
@@ -44,6 +45,7 @@ use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
 class User extends Authenticatable implements JWTSubject
 {
 	use HasApiTokens; // Sanctum : createToken(), tokens(), currentAccessToken()
+    use HasFactory;   // permet User::factory()
 
 	protected $table = 'users';
 	protected $primaryKey = 'id_user';
@@ -73,6 +75,20 @@ class User extends Authenticatable implements JWTSubject
 		'remember_token',
 		'id_departement'
 	];
+
+    // ----- Rôles -----
+
+	// Libellés des rôles de l'utilisateur, ex. ['admin']
+	public function nomsDesRoles(): array
+	{
+		return $this->roles->pluck('libelle_role')->all();
+	}
+
+	// true si l'utilisateur possède au moins un des rôles demandés
+	public function aUnRole(array $roles): bool
+	{
+		return $this->roles()->whereIn('libelle_role', $roles)->exists();
+	}
 
 	// ----- JWT : méthodes imposées par l'interface JWTSubject -----
 

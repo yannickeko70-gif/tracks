@@ -9,6 +9,7 @@ namespace App\Models;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * Class Niveau
@@ -25,6 +26,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Niveau extends Model
 {
+    use HasFactory; // permet Model::factory() (database/factories)
+
 	protected $table = 'niveau';
 	protected $primaryKey = 'id_niveau';
 

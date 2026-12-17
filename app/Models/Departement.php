@@ -9,10 +9,11 @@ namespace App\Models;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * Class Departement
- * 
+ *
  * @property int $id_departement
  * @property string $nom_departement
  * @property string|null $description_departement
@@ -20,7 +21,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $logo_departement
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
- * 
+ *
  * @property Collection|Filiere[] $filieres
  * @property Collection|User[] $users
  *
@@ -28,6 +29,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Departement extends Model
 {
+    use HasFactory; // permet Model::factory() (database/factories)
+
 	protected $table = 'departement';
 	protected $primaryKey = 'id_departement';
 

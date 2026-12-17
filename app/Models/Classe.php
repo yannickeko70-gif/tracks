@@ -9,6 +9,7 @@ namespace App\Models;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * Class Classe
@@ -27,6 +28,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Classe extends Model
 {
+    use HasFactory; // permet Model::factory() (database/factories)
+
 	protected $table = 'classe';
 	protected $primaryKey = 'code_classe';
 	public $incrementing = false;
